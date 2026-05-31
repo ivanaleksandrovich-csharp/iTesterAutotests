@@ -37,18 +37,18 @@ namespace iTesterAutotests.Tests.Authorizations
             // Act
             var authNewTokenResponse = await _client.PostAsync("/api/authorization/refresh", refreshRequest);
 
+            var newTokens = await _client.ReadAsAsync<AuthorizationClientTokensResponse>(authNewTokenResponse);
+
+            _client.SetBearerToken(newTokens.AccessToken);
+
             // Assert
             var authNewTokenResponseBody = await authNewTokenResponse.Content.ReadAsStringAsync();
             authNewTokenResponse.StatusCode.Should().Be(HttpStatusCode.OK, authNewTokenResponseBody);
-
-            var newTokens = await _client.ReadAsAsync<AuthorizationClientTokensResponse>(authNewTokenResponse);
 
             //newTokens.Should().NotBeNull();
             //newTokens.AccessToken.Should().NotBeNullOrWhiteSpace();
             //newTokens.RefreshToken.Should().NotBeNullOrWhiteSpace();
             //newTokens.AccessToken.Should().NotBe(oldTokens.AccessToken);
-
-            _client.SetBearerToken(newTokens.AccessToken);
         }
 
         [Theory] // (токен 499 символов)
@@ -131,6 +131,10 @@ namespace iTesterAutotests.Tests.Authorizations
             var regResponse = await _client.PutAsync("/api/clients", regRequest);
             var authResponse = await _client.PostAsync("/api/authorization/token", authRequest);
 
+            var tokens = await _client.ReadAsAsync<AuthorizationClientTokensResponse>(authResponse);
+
+            _client.SetBearerToken(tokens.AccessToken);
+
             // Assert
             var regResponseBody = await regResponse.Content.ReadAsStringAsync();
             regResponse.StatusCode.Should().Be(HttpStatusCode.OK, regResponseBody);
@@ -138,11 +142,8 @@ namespace iTesterAutotests.Tests.Authorizations
             var authResponseBody = await authResponse.Content.ReadAsStringAsync();
             authResponse.StatusCode.Should().Be(HttpStatusCode.OK, authResponseBody);
 
-            var tokens = await _client.ReadAsAsync<AuthorizationClientTokensResponse>(authResponse);
             tokens.Should().NotBeNull();
             tokens!.AccessToken.Should().NotBeNullOrWhiteSpace();
-
-            _client.SetBearerToken(tokens.AccessToken);
 
             return tokens;
         }

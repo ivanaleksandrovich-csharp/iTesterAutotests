@@ -33,6 +33,8 @@ namespace iTesterAutotests.Tests.Authorizations
             var logoutResponse = await _client.DeleteAsync("/api/authorization/logout");
             var secondAuthResponse = await _client.PostAsync("/api/authorization/token", authRequest);
 
+            var secondTokens = await _client.ReadAsAsync<AuthorizationClientTokensResponse>(secondAuthResponse);
+
             // Assert
             var logoutResponseBody = await logoutResponse.Content.ReadAsStringAsync();
             logoutResponse.StatusCode.Should().Be(HttpStatusCode.OK, logoutResponseBody);
@@ -40,7 +42,6 @@ namespace iTesterAutotests.Tests.Authorizations
             var secondAuthResponseBody = await secondAuthResponse.Content.ReadAsStringAsync();
             secondAuthResponse.StatusCode.Should().Be(HttpStatusCode.OK, secondAuthResponseBody);
 
-            var secondTokens = await _client.ReadAsAsync<AuthorizationClientTokensResponse>(secondAuthResponse);
             secondTokens.Should().NotBeNull();
             secondTokens!.AccessToken.Should().NotBeNullOrWhiteSpace();
             secondTokens.RefreshToken.Should().NotBeNullOrWhiteSpace();
@@ -51,6 +52,8 @@ namespace iTesterAutotests.Tests.Authorizations
         [Fact] // выход без входа ?
         public async Task Logout_WhenNoToken_ReturnBadRequest()
         {
+            // Arrange
+
             // Act
             var response = await _client.DeleteAsync("/api/authorization/logout");
 
@@ -65,6 +68,10 @@ namespace iTesterAutotests.Tests.Authorizations
             var regResponse = await _client.PutAsync("/api/clients", regRequest);
             var authResponse = await _client.PostAsync("/api/authorization/token", authRequest);
 
+            var tokens = await _client.ReadAsAsync<AuthorizationClientTokensResponse>(authResponse);
+
+            _client.SetBearerToken(tokens.AccessToken);
+
             // Assert
             var regResponseBody = await regResponse.Content.ReadAsStringAsync();
             regResponse.StatusCode.Should().Be(HttpStatusCode.OK, regResponseBody);
@@ -72,11 +79,8 @@ namespace iTesterAutotests.Tests.Authorizations
             var authResponseBody = await authResponse.Content.ReadAsStringAsync();
             authResponse.StatusCode.Should().Be(HttpStatusCode.OK, authResponseBody);
 
-            var tokens = await _client.ReadAsAsync<AuthorizationClientTokensResponse>(authResponse);
             tokens.Should().NotBeNull();
             tokens!.AccessToken.Should().NotBeNullOrWhiteSpace();
-
-            _client.SetBearerToken(tokens.AccessToken);
 
             return tokens;
         }

@@ -31,6 +31,14 @@ namespace iTesterAutotests.Tests.Authorizations
             var regResponse = await _client.PutAsync("/api/clients", regRequest);
             var authResponse = await _client.PostAsync("/api/authorization/token", authRequest);
 
+            var tokens = await _client.ReadAsAsync<AuthorizationClientTokensResponse>(authResponse);
+            _client.SetBearerToken(tokens.AccessToken);
+
+            // смотрим есть ли пользователь в бд
+            var getResponse = await _client.GetAsync("/api/clients");
+
+            var client = await _client.ReadAsAsync<RegistrationClientRequest>(getResponse);
+
             // Assert
             var regResponseBody = await regResponse.Content.ReadAsStringAsync();
             regResponse.StatusCode.Should().Be(HttpStatusCode.OK, regResponseBody);
@@ -38,19 +46,11 @@ namespace iTesterAutotests.Tests.Authorizations
             var authResponseBody = await authResponse.Content.ReadAsStringAsync();
             authResponse.StatusCode.Should().Be(HttpStatusCode.OK, authResponseBody);
 
-            var tokens = await _client.ReadAsAsync<AuthorizationClientTokensResponse>(authResponse);
-
             tokens.Should().NotBeNull();
             tokens.AccessToken.Should().NotBeNullOrWhiteSpace();
             tokens.RefreshToken.Should().NotBeNullOrWhiteSpace();
 
-            _client.SetBearerToken(tokens.AccessToken);
-
-            // смотрим есть ли пользователь в бд
-            var getResponse = await _client.GetAsync("/api/clients");
             getResponse.StatusCode.Should().Be(HttpStatusCode.OK);
-
-            var client = await _client.ReadAsAsync<RegistrationClientRequest>(getResponse);
 
             client.Login.Should().Be(regRequest.Login);
             client.Email.Should().Be(regRequest.Email);

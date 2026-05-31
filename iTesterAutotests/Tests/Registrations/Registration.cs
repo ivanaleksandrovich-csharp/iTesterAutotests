@@ -17,10 +17,13 @@ namespace iTesterAutotests.Tests.Registrations
         [Fact]
         public async Task Registration_WhenDataIsValid_ReturnOk()
         {
+            // Arrange
             var regRequest = new RegistrationClientRequestBuilder().Build();
 
+            // Act
             var regResponse = await _client.PutAsync("/api/clients", regRequest);
 
+            // Assert
             var responseBody = await regResponse.Content.ReadAsStringAsync();
             regResponse.StatusCode.Should().Be(HttpStatusCode.OK, responseBody);
         }

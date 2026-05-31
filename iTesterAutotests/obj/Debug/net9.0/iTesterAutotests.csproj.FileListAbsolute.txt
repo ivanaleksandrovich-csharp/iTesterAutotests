@@ -99,3 +99,4 @@ C:\Users\kyco4ekk\Desktop\CSharp\iTesterAutotests\iTesterAutotests\obj\Debug\net
 C:\Users\kyco4ekk\Desktop\CSharp\iTesterAutotests\iTesterAutotests\obj\Debug\net9.0\ref\iTesterAutotests.dll
 C:\Users\kyco4ekk\Desktop\CSharp\iTesterAutotests\iTesterAutotests\bin\Debug\net9.0\Polly.dll
 C:\Users\kyco4ekk\Desktop\CSharp\iTesterAutotests\iTesterAutotests\bin\Debug\net9.0\Polly.Core.dll
+C:\Users\kyco4ekk\Desktop\CSharp\iTesterAutotests\iTesterAutotests\obj\Debug\net9.0\iTesterAutotests.sourcelink.json

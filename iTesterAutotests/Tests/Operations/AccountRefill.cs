@@ -92,6 +92,7 @@ namespace iTesterAutotests.Tests.Operations
         [Fact] // не указали сумму 
         public async Task AccountRefillOperation_WhenAmountIsMissing_ReturnBadRequest()
         {
+            // Arrange
             var sender = await CreateSender();
             _client.SetBearerToken(sender.AccessToken);
 
@@ -107,8 +108,10 @@ namespace iTesterAutotests.Tests.Operations
                 }
             };
 
+            // Act
             var response = await _client.PatchAsync($"/api/operations?requestId={operation.RequestId}", stepParams);
 
+            // Assert
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         }
 
@@ -129,6 +132,7 @@ namespace iTesterAutotests.Tests.Operations
         [InlineData("99999999999999999999999999999999999999999999999999")]
         public async Task AccountRefillOperation_WhenAmountIsInvalid_ReturnBadRequest(string amount)
         {
+            // Arrange
             var sender = await CreateSender();
             _client.SetBearerToken(sender.AccessToken);
 
@@ -149,8 +153,10 @@ namespace iTesterAutotests.Tests.Operations
                 }
             };
 
+            // Act
             var response = await _client.PatchAsync($"/api/operations?requestId={operation.RequestId}", stepParams);
 
+            // Assert
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         }
 
@@ -195,6 +201,7 @@ namespace iTesterAutotests.Tests.Operations
         [InlineData("99999999999999999999999999999999999999999999999999")]
         public async Task AccountRefillOperation_WhenRequestIdInvalid_ReturnBadRequest(string requestId)
         {
+            // Arrange
             var sender = await CreateSender();
             _client.SetBearerToken(sender.AccessToken);
 
@@ -215,8 +222,10 @@ namespace iTesterAutotests.Tests.Operations
                 }
             };
 
+            // Act
             var response = await _client.PatchAsync($"/api/operations?requestId={requestId}", stepParams);
 
+            //Assert
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         }
 
@@ -253,6 +262,7 @@ namespace iTesterAutotests.Tests.Operations
         [InlineData("999999999999999999999999999999999999999999999999999999999999999999999999999")]
         public async Task AccountRefillOperation_WhenAccountDoesNotExist_ReturnBadRequest(string account)
         {
+            // Arrange
             var sender = await CreateSender();
             _client.SetBearerToken(sender.AccessToken);
 
@@ -273,14 +283,17 @@ namespace iTesterAutotests.Tests.Operations
                 }
             };
 
+            // Act
             var response = await _client.PatchAsync($"/api/operations?requestId={operation.RequestId}", stepParams);
 
+            // Assert
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         }
 
         [Fact] // 500
         public async Task AccountRefillOperation_WhenAccountBelongsToAnotherUser_ReturnBadRequest()
         {
+            // Arrange
             var sender = await CreateSender();
             var receiver = await CreateReceiver();
 
@@ -302,8 +315,10 @@ namespace iTesterAutotests.Tests.Operations
                 }
             };
 
+            // Act
             var response = await _client.PatchAsync($"/api/operations?requestId={operation.RequestId}", stepParams);
 
+            // Assert
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         }
     }

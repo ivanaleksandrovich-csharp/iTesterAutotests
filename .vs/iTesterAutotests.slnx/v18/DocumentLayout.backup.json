@@ -11,16 +11,16 @@
       "RelativeMoniker": "D:0:0:{77AAF66B-629A-A775-A1B9-0F2AEB07C9B9}|iTesterAutotests\\iTesterAutotests.csproj|solutionrelative:itesterautotests\\tests\\operations\\cardorder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{77AAF66B-629A-A775-A1B9-0F2AEB07C9B9}|iTesterAutotests\\iTesterAutotests.csproj|c:\\users\\kyco4ekk\\desktop\\csharp\\itesterautotests\\itesterautotests\\tests\\registrations\\registration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77AAF66B-629A-A775-A1B9-0F2AEB07C9B9}|iTesterAutotests\\iTesterAutotests.csproj|solutionrelative:itesterautotests\\tests\\registrations\\registration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{77AAF66B-629A-A775-A1B9-0F2AEB07C9B9}|iTesterAutotests\\iTesterAutotests.csproj|c:\\users\\kyco4ekk\\desktop\\csharp\\itesterautotests\\itesterautotests\\tests\\authorizations\\authorization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{77AAF66B-629A-A775-A1B9-0F2AEB07C9B9}|iTesterAutotests\\iTesterAutotests.csproj|solutionrelative:itesterautotests\\tests\\authorizations\\authorization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{77AAF66B-629A-A775-A1B9-0F2AEB07C9B9}|iTesterAutotests\\iTesterAutotests.csproj|c:\\users\\kyco4ekk\\desktop\\csharp\\itesterautotests\\itesterautotests\\tests\\operations\\operations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{77AAF66B-629A-A775-A1B9-0F2AEB07C9B9}|iTesterAutotests\\iTesterAutotests.csproj|solutionrelative:itesterautotests\\tests\\operations\\operations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{77AAF66B-629A-A775-A1B9-0F2AEB07C9B9}|iTesterAutotests\\iTesterAutotests.csproj|c:\\users\\kyco4ekk\\desktop\\csharp\\itesterautotests\\itesterautotests\\tests\\registrations\\registration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{77AAF66B-629A-A775-A1B9-0F2AEB07C9B9}|iTesterAutotests\\iTesterAutotests.csproj|solutionrelative:itesterautotests\\tests\\registrations\\registration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,25 +30,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 261,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "Registration.cs",
               "DocumentMoniker": "C:\\Users\\kyco4ekk\\Desktop\\CSharp\\iTesterAutotests\\iTesterAutotests\\Tests\\Registrations\\Registration.cs",
               "RelativeDocumentMoniker": "iTesterAutotests\\Tests\\Registrations\\Registration.cs",
               "ToolTip": "C:\\Users\\kyco4ekk\\Desktop\\CSharp\\iTesterAutotests\\iTesterAutotests\\Tests\\Registrations\\Registration.cs",
               "RelativeToolTip": "iTesterAutotests\\Tests\\Registrations\\Registration.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABkAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-10T19:54:52.356Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Authorization.cs",
               "DocumentMoniker": "C:\\Users\\kyco4ekk\\Desktop\\CSharp\\iTesterAutotests\\iTesterAutotests\\Tests\\Authorizations\\Authorization.cs",
               "RelativeDocumentMoniker": "iTesterAutotests\\Tests\\Authorizations\\Authorization.cs",
@@ -57,12 +56,11 @@
               "ViewState": "AgIAABAAAAAAAAAAAAAQwBcAAABCAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-30T09:07:05.771Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Operations.cs",
               "DocumentMoniker": "C:\\Users\\kyco4ekk\\Desktop\\CSharp\\iTesterAutotests\\iTesterAutotests\\Tests\\Operations\\Operations.cs",
               "RelativeDocumentMoniker": "iTesterAutotests\\Tests\\Operations\\Operations.cs",
@@ -71,8 +69,7 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAKcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-30T09:08:38.816Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Bookmark",
@@ -88,29 +85,28 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "CardOrder.cs",
-              "DocumentMoniker": "C:\\Users\\kyco4ekk\\Desktop\\CSharp\\iTesterAutotests\\iTesterAutotests\\Tests\\Operations\\CardOrder.cs",
-              "RelativeDocumentMoniker": "iTesterAutotests\\Tests\\Operations\\CardOrder.cs",
-              "ToolTip": "C:\\Users\\kyco4ekk\\Desktop\\CSharp\\iTesterAutotests\\iTesterAutotests\\Tests\\Operations\\CardOrder.cs",
-              "RelativeToolTip": "iTesterAutotests\\Tests\\Operations\\CardOrder.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAxwF0AAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-28T12:00:30.663Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
               "Title": "AccountTransfer.cs",
               "DocumentMoniker": "C:\\Users\\kyco4ekk\\Desktop\\CSharp\\iTesterAutotests\\iTesterAutotests\\Tests\\Operations\\AccountTransfer.cs",
               "RelativeDocumentMoniker": "iTesterAutotests\\Tests\\Operations\\AccountTransfer.cs",
               "ToolTip": "C:\\Users\\kyco4ekk\\Desktop\\CSharp\\iTesterAutotests\\iTesterAutotests\\Tests\\Operations\\AccountTransfer.cs",
               "RelativeToolTip": "iTesterAutotests\\Tests\\Operations\\AccountTransfer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAKAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-28T11:48:51.791Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CardOrder.cs",
+              "DocumentMoniker": "C:\\Users\\kyco4ekk\\Desktop\\CSharp\\iTesterAutotests\\iTesterAutotests\\Tests\\Operations\\CardOrder.cs",
+              "RelativeDocumentMoniker": "iTesterAutotests\\Tests\\Operations\\CardOrder.cs",
+              "ToolTip": "C:\\Users\\kyco4ekk\\Desktop\\CSharp\\iTesterAutotests\\iTesterAutotests\\Tests\\Operations\\CardOrder.cs",
+              "RelativeToolTip": "iTesterAutotests\\Tests\\Operations\\CardOrder.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwCsAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-28T12:00:30.663Z"
             }
           ]
         },

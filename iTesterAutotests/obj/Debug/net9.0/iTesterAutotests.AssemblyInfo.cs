@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("iTesterAutotests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6d2cacfbeb9cfd77d56782f413a52b6d8974b7dd")]
 [assembly: System.Reflection.AssemblyProductAttribute("iTesterAutotests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("iTesterAutotests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

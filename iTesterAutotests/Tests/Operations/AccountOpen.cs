@@ -1,6 +1,5 @@
 ﻿using System.Net;
 using FluentAssertions;
-using iTesterAutotests.Models.Authorizations;
 using iTesterAutotests.Models.Operations;
 using iTesterAutotests.TestHelpers.Api;
 
@@ -257,11 +256,6 @@ namespace iTesterAutotests.Tests.Operations
 
             // Assert
             confirmResponse.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-        }
-
-        private async Task AccountOpenOperation()
-        {
-            
         }
     }
 }

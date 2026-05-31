@@ -1,10 +1,8 @@
 ﻿using System.Net;
 using FluentAssertions;
-using iTesterAutotests.Models.Authorizations;
 using iTesterAutotests.Models.Operations;
 using iTesterAutotests.TestHelpers.Api;
 using Polly;
-using Polly.Retry;
 
 namespace iTesterAutotests.Tests.Operations
 {
@@ -30,12 +28,11 @@ namespace iTesterAutotests.Tests.Operations
 
             // Act
             var operationResponse = await _client.PutAsync("/api/operations", operationRequest);
+            var operation = await _client.ReadAsAsync<OperationResponse>(operationResponse);
 
             // Assert
             var operationResponseBody = await operationResponse.Content.ReadAsStringAsync();
             operationResponse.StatusCode.Should().Be(HttpStatusCode.OK, operationResponseBody);
-
-            var operation = await _client.ReadAsAsync<OperationResponse>(operationResponse);
 
             operation.Should().NotBeNull();
             operation!.OperationCode.Should().Be(AccountTransferOperationCode);
@@ -202,11 +199,13 @@ namespace iTesterAutotests.Tests.Operations
 
             var transferRequest = CreateOperationRequest(AccountTransferOperationCode);
 
+            // Act
             var transferResponse = await _client.PutAsync("/api/operations", transferRequest);
-            var transferResponseBody = await transferResponse.Content.ReadAsStringAsync();
-            transferResponse.StatusCode.Should().Be(HttpStatusCode.OK, transferResponseBody);
 
             var transferOperation = await _client.ReadAsAsync<OperationResponse>(transferResponse);
+
+            var response = await _client.PatchAsync($"/api/operations?requestId={transferOperation.RequestId}", stepParams);
+
             transferOperation.Should().NotBeNull();
 
             var sourceAccountValue = transferOperation!.StepParams.Single(x => x.Identifier == "SourceAccount").Values!.First();
@@ -230,10 +229,10 @@ namespace iTesterAutotests.Tests.Operations
                 }
             };
 
-            // Act
-            var response = await _client.PatchAsync($"/api/operations?requestId={transferOperation.RequestId}", stepParams);
-
             // Assert
+            var transferResponseBody = await transferResponse.Content.ReadAsStringAsync();
+            transferResponse.StatusCode.Should().Be(HttpStatusCode.OK, transferResponseBody);
+
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         }
 
@@ -265,11 +264,8 @@ namespace iTesterAutotests.Tests.Operations
 
             // Act
             var transferResponse = await _client.PutAsync("/api/operations", transferRequest);
-            var transferResponseBody = await transferResponse.Content.ReadAsStringAsync();
-            transferResponse.StatusCode.Should().Be(HttpStatusCode.OK, transferResponseBody);
-
+           
             var transferOperation = await _client.ReadAsAsync<OperationResponse>(transferResponse);
-            transferOperation.Should().NotBeNull();
 
             var sourceAccountValue = transferOperation!.StepParams.Single(x => x.Identifier == "SourceAccount").Values!.First();
 
@@ -298,6 +294,12 @@ namespace iTesterAutotests.Tests.Operations
             };
 
             var response = await _client.PatchAsync($"/api/operations?requestId={requestId}", transferParams);
+
+            // Assert
+            var transferResponseBody = await transferResponse.Content.ReadAsStringAsync();
+            transferResponse.StatusCode.Should().Be(HttpStatusCode.OK, transferResponseBody);
+
+            transferOperation.Should().NotBeNull();
 
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         }
@@ -341,12 +343,9 @@ namespace iTesterAutotests.Tests.Operations
 
             // Act
             var transferResponse = await _client.PutAsync("/api/operations", transferRequest);
-            var transferResponseBody = await transferResponse.Content.ReadAsStringAsync();
-            transferResponse.StatusCode.Should().Be(HttpStatusCode.OK, transferResponseBody);
-
+            
             var transferOperation = await _client.ReadAsAsync<OperationResponse>(transferResponse);
-            transferOperation.Should().NotBeNull();
-
+            
             var sourceAccountValue = transferOperation!.StepParams.Single(x => x.Identifier == "SourceAccount").Values!.First();
 
             var transferParams = new List<OperationValueRequest>
@@ -374,6 +373,12 @@ namespace iTesterAutotests.Tests.Operations
             };
 
             var response = await _client.PatchAsync($"/api/operations?requestId={transferOperation.RequestId}", transferParams);
+
+            // Assert
+            var transferResponseBody = await transferResponse.Content.ReadAsStringAsync();
+            transferResponse.StatusCode.Should().Be(HttpStatusCode.OK, transferResponseBody);
+
+            transferOperation.Should().NotBeNull();
 
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         }
